@@ -20,7 +20,7 @@ updates or `If-None-Match: *` for create-only PUTs of concepts and files (other 
 | GET | `/projects/:project/lint` | read | |
 | GET | `/projects/:project/archive` | read | `.tar.gz` export of the committed bundle |
 | PUT | `/projects/:project/archive` | admin | import a `.tar.gz` (single top-level directory); replaces the project |
-| GET | `/search` | read | `q`, `project`, `type`, `tag` (repeatable), `status`, `trustTier`, `stale`, `limit` |
+| GET | `/search` | read | `q` (max 512 chars), `project`, `type`, `tag` (repeatable), `status`, `trustTier`, `stale`, `limit` |
 | GET | `/sync` | read | remote sync status |
 | POST | `/sync` | admin | sync now |
 
@@ -32,3 +32,8 @@ Unauthenticated endpoints: `GET /healthz` (always unauthenticated). In `oidc` mo
 `GET /.well-known/oauth-protected-resource[/mcp]` and `GET /.well-known/oauth-authorization-server` are also
 unauthenticated. In `none` mode, all MCP and API endpoints accept unauthenticated requests, and OAuth discovery
 routes are not registered (return 404).
+
+The web UI routes are also unauthenticated (they serve only static assets and public client settings): `GET /`
+redirects to `/ui/`, `GET /ui/config.json` returns `{ authMode, oauthClientId, scope, version }`, and `GET /ui/*`
+serves the built UI (unknown paths without a file extension return the app shell for client-side routing). They are
+absent when the server was built without `dist/ui`.

@@ -9,7 +9,7 @@ variable.
 | `OAUTH_AUDIENCE` | `<PUBLIC_BASE_URL>/mcp` | Comma-separated accepted audiences (`oidc` mode only) |
 | `OAUTH_JWKS_URI` | discovered | Override the JWKS URL (`oidc` mode only) |
 | `OAUTH_SCOPE_READ` / `_WRITE` / `_ADMIN` | `okf:read` / `okf:write` / `okf:admin` | Scope names (granted to anonymous principal in `none` mode) |
-| `OAUTH_IDENTITY_CLAIMS` | `preferred_username,email,sub` | Claims tried in order for `human:<id>` binding (`oidc` mode only) |
+| `OAUTH_IDENTITY_CLAIMS` | `email,preferred_username,sub` | Claims tried in order for `human:<id>` binding (`oidc` mode only) |
 | `OAUTH_ALLOW_INSECURE_ISSUER` | `false` | Allow an `http://` issuer (development only, `oidc` mode only) |
 | `PORT` | `8080` | |
 | `HOST` | `0.0.0.0` | |
@@ -23,3 +23,4 @@ variable.
 | `GIT_HTTP_USERNAME` / `GIT_HTTP_PASSWORD` | unset | Set both or neither |
 | `MAX_FILE_BYTES` | `1048576` | Max size of one concept or file |
 | `MAX_ARCHIVE_BYTES` | `52428800` | Max compressed archive upload |
+| `DEFAULT_STALE_AFTER_DAYS` | unset | Opt-in; stamps `stale_after` = now + N days on `write_concept` when omitted; producer value wins |

@@ -25,7 +25,7 @@ Layout:
 | `src/service/` | `KnowledgeService`: one method per operation, shared by MCP and REST |
 | `src/auth/` | OIDC discovery, JWT verification, bearer challenges |
 | `src/mcp/`, `src/http/` | MCP tools and REST routes |
-| `src/server.ts` | Wiring: `startServer` (HTTP) and `startStdioServer` (used by `main.ts`, `cli.ts`, and the end-to-end test) |
+| `src/server.ts` | Wiring: `startServer` (HTTP) and `startLocalHost` (local endpoint host) |
 | `src/main.ts` | Container entry point |
 | `src/cli.ts`, `src/cli-options.ts` | npm CLI (`ok-fine`): stdio and `serve` |
 | `src/data-dir-lock.ts` | One CLI process per data directory |
@@ -33,7 +33,7 @@ Layout:
 | `src/dev/` | Development token issuer |
 | `web/` | Read-only web UI (React, Vite, Tailwind); built into `dist/ui`, talks only to `/api/v1` |
 | `charts/ok-fine/` | Helm chart |
-| `agents/` | Agent package (skills, SessionStart hook, pi/omp extension, harness manifests); mirrored to `ferrule-io/ok-fine-agents` |
+| `agents/` | Agent package (skills, reminder hooks, pi/omp extension, harness manifests); mirrored to `ferrule-io/ok-fine-agents` |
 | `wiki/` | GitHub wiki source; mirrored to the repository wiki on release |
 
 ## CI and releases

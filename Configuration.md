@@ -15,7 +15,7 @@ message naming every bad variable.
 | `OAUTH_ALLOWED_SUBJECTS` | unset | Comma-separated list of allowed JWT `sub` values (`oidc` mode only) |
 | `OAUTH_ALLOWED_EMAILS` | unset | Comma-separated list of allowed emails, compared case-insensitively, requiring `email_verified=true` (`oidc` mode only) |
 | `OAUTH_REQUIRED_GROUPS` | unset | Comma-separated list of required groups; token's groups claim must intersect (`oidc` mode only) |
-| `OAUTH_GROUPS_CLAIM` | `groups` | Claim name to read for user groups (`oidc` mode only) |
+| `OAUTH_GROUPS_CLAIM` | `groups` | Claim name to read for user groups, used by `OAUTH_REQUIRED_GROUPS` and carried on the request principal (`oidc` mode only) |
 | `OAUTH_ALLOWED_CLIENT_IDS` | unset | Comma-separated list of allowed client IDs matched against `azp`, `client_id`, or `cid` (`oidc` mode only) |
 | `OAUTH_ALLOW_INSECURE_ISSUER` | `false` | Allow an `http://` issuer (development only, `oidc` mode only) |
 | `TRUST_PROXY` | `loopback,linklocal,uniquelocal` | Fastify trustProxy setting (`true`, `false`, hop count, or comma-separated CIDRs/keywords); affects logged client IP/protocol only |
@@ -25,6 +25,7 @@ message naming every bad variable.
 | `LOG_LEVEL` | `info` | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent` |
 | `DATA_DIR` | `/data` (container), `~/.ok-fine` (CLI) | Absolute path for the repo and working files |
 | `GIT_BRANCH` | `main` | |
+| `HUB_PROJECT` | `org` | Hub project name; always included in `orient` results when it exists |
 | `GIT_REMOTE_URL` | unset | Remote repository URL (`https://…`, `ssh://…`, scp-like `user@host:path`, `file://…`, or an absolute local path `/…`); unset keeps history on disk only. Other schemes (e.g. `http://`, `git://`, `ext::`) and relative paths are rejected |
 | `GIT_SYNC_INTERVAL_SECONDS` | `60` | Periodic sync; `0` disables |
 | `GIT_SSH_KEY_PATH` | unset | Private key file; requires `GIT_SSH_KNOWN_HOSTS_PATH` to also be set |
@@ -33,7 +34,9 @@ message naming every bad variable.
 | `MAX_FILE_BYTES` | `1048576` | Max size of one concept or file |
 | `MAX_ARCHIVE_BYTES` | `52428800` | Max compressed archive upload |
 | `DEFAULT_STALE_AFTER_DAYS` | unset | Opt-in; stamps `stale_after` = now + N days on `write_concept` when omitted; producer value wins |
+| `PROJECT_ACCESS` | unset | JSON string mapping project names to `{ "readGroups": [...], "writeGroups": [...] }` for per-project access control. Unlisted projects are open. |
+| `PROJECT_ACCESS_FILE` | unset | Path to a JSON file containing the project access mapping (alternative to `PROJECT_ACCESS`, useful for ConfigMap mounts) |
 
-Over stdio (`ok-fine` with no command), only `LOG_LEVEL`, `DATA_DIR`, `GIT_*`, `MAX_*`, and
-`DEFAULT_STALE_AFTER_DAYS` apply. The CLI (stdio and `ok-fine serve`) runs git with your environment and
+Over stdio (`ok-fine` with no command), only `LOG_LEVEL`, `DATA_DIR`, `GIT_*`, `MAX_*`, `PROJECT_ACCESS*`,
+`DEFAULT_STALE_AFTER_DAYS`, and `HUB_PROJECT` apply. The CLI (stdio and `ok-fine serve`) runs git with your environment and
 credentials; the container isolates git under `DATA_DIR/home`.

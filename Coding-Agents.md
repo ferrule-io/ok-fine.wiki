@@ -3,16 +3,19 @@ without changing a single file in them. There is no `AGENTS.md`, `CLAUDE.md`, `G
 settings file to commit: knowledge and the repository-to-project binding both live in ok-fine. Each developer
 installs one agent package and configures the ok-fine MCP server once per harness.
 
+For non-coding chat users, desktop harnesses, or organization-wide rollout without git, see
+[Organization rollout](https://github.com/ferrule-io/ok-fine/wiki/Organization-Rollout).
+
 The agent package is built from [`agents/`](https://github.com/ferrule-io/ok-fine/tree/main/agents) and published to
 [`ferrule-io/ok-fine-agents`](https://github.com/ferrule-io/ok-fine-agents) whenever a release changes it. It contains:
 
 - three [Agent Skills](https://agentskills.io): `ok-fine` (find the project, recall before work, record after),
-  `ok-fine-onboard` (bind a repository and bootstrap knowledge), and `ok-fine-review` (lint, staleness, drift,
+  `ok-fine-onboard` (bind a repository and bootstrap knowledge, or interview a non-coding team to create and seed its project; see [Organization rollout](https://github.com/ferrule-io/ok-fine/wiki/Organization-Rollout)), and `ok-fine-review` (lint, staleness, drift,
   verification);
 - a hook for Claude Code, Codex, and Gemini CLI and an extension for pi and omp that tell the agent which git
   repository it is in and to look up its ok-fine project before planning or editing; the full reminder is injected
   at session start, then a one-line reminder on each prompt until the session has called an ok-fine lookup tool
-  (`list_projects`, `search_concepts`, `read_concept`, `get_index`). Hooks run on SessionStart plus
+  (`list_projects`, `search_concepts`, `read_concept`, `get_index`, `orient`). Hooks run on SessionStart plus
   UserPromptSubmit (Claude Code, Codex) / BeforeAgent (Gemini CLI), and the pi/omp extension runs on each prompt
   (`before_agent_start`). They run locally and never call ok-fine, and the per-prompt line stops once the
   transcript/session shows an ok-fine lookup call whose tool name is bare or contains `ok-fine`/`ok_fine` (so name

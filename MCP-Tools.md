@@ -2,10 +2,11 @@ A client only sees the tools its token's scopes allow. Over stdio, every tool is
 
 | Tool | Scope | Purpose |
 |---|---|---|
-| `list_projects` | read | Projects with counts and bound git repositories; `repository` filters to one codebase |
+| `list_projects` | read | Projects with counts, bound git repositories, and routing metadata (`teams`, `domains`, `audience`, `keywords`, `owners`); call first to pick a project (pass `repository` in a git repo; or `team` and/or `query`, or no arguments) |
+| `orient` | read | Call before answering any question about how the organization works: processes, policies, customers, products, campaigns (`question` max 512 chars, `limit` max 50); returns ranked projects, concepts, and working rules. The hub project (`HUB_PROJECT`) is always listed when it exists, also when `project` narrows the search |
 | `get_index` | read | Directory listing: concepts by type, files, subdirectories |
-| `read_concept` | read | Frontmatter, body, derived trust/staleness, links, lint issues (including `unresolved_conflict`), `revision` |
-| `search_concepts` | read | Keyword search (`query` max 512 chars) with filters (`project`, `type`, `tags`, `status`, `trustTier`, `stale`) |
+| `read_concept` | read | Frontmatter, body, derived trust/staleness, links (outbound includes cross-project targets with `project`, `id`, `exists`; inbound includes `okf://<project>/<id>`), lint issues (including `unresolved_conflict`), `revision` |
+| `search_concepts` | read | Keyword search (`query` max 512 chars) with filters; omitting `project` searches every project and returns `project` for `read_concept` |
 | `get_history` | read | Git history of a concept or project |
 | `read_file` | read | Any text file verbatim (including `index.md`, `log.md`, assets) |
 | `lint_project` | read | OKF conformance report, plus an `unresolved_conflict` warning per file of each unresolved conflict |
@@ -22,7 +23,7 @@ A client only sees the tools its token's scopes allow. Over stdio, every tool is
 | `delete_project` | admin | Remove a whole bundle (`confirm` must repeat the name) |
 | `sync_now` | admin | Fetch, rebase, and push to the git remote now |
 
-`search_concepts` hides `deprecated` concepts unless `status: "deprecated"` is requested. The `query` parameter is limited to 512 characters.
+`search_concepts` hides `deprecated` concepts unless `status: "deprecated"` is requested. Omitting `project` searches across all projects. The `query` parameter is limited to 512 characters.
 
 # Optimistic concurrency
 
